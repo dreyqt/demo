@@ -1,0 +1,89 @@
+.navbar-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.bottom-navbar {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  padding: 14px 40px;
+  background: rgba(0, 0, 0, 0.25); /* slightly more transparent */
+  border: 1px solid rgba(107, 255, 51, 0.5);
+  border-radius: 50px;
+  backdrop-filter: blur(15px);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(107, 255, 51, 0.15);
+}
+
+/* Buttons */
+.nav-links button {
+  background: transparent;
+  border: none;
+  color: #d7ffd7;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  position: relative;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Hover + active glow */
+.nav-links button:hover {
+  color: #6bff33;
+  text-shadow: 0 0 10px #6bff33;
+}
+
+.nav-links button::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: #6bff33;
+  transition: width 0.3s ease;
+}
+
+.nav-links button:hover::after,
+.nav-links button.active::after {
+  width: 40%;
+}
+
+.nav-links button.active {
+  color: #6bff33;
+  text-shadow: 0 0 10px #6bff33;
+}
+
+/* Hover effect on whole nav bar */
+.nav-links:hover {
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 25px rgba(107, 255, 51, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    gap: 20px;
+    padding: 10px 20px;
+  }
+
+  .nav-links button {
+    font-size: 14px;
+  }
+}
