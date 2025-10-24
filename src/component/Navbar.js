@@ -1,40 +1,55 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import './Navbar.css';
+import "./Navbar.css";
 
 function Navbar() {
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState("home");
+  const observerRef = useRef(null); // To store the observer instance
 
-  const handleScroll = (id) => {
+  const handleScrollTo = (id) => {
     const section = document.getElementById(id);
     if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
+      section.scrollIntoView({ behavior: "smooth" });
+      setActiveSection(id); // Optionally set immediately on click for instant feedback
     }
   };
 
-  // Update active section on scroll
   useEffect(() => {
-    const handleScrollEvent = () => {
-      const sections = ['home', 'profile', 'about', 'projects', 'contact'];
-      const scrollPosition = window.scrollY + 100;
+    const sections = ["home", "profile", "about", "projects", "contact"];
+    const observerOptions = {
+      root: null, // Use the viewport
+      rootMargin: "0px",
+      threshold: 0.5, // 50% of the section must be visible to trigger
+    };
 
-      sections.forEach((id) => {
-        const section = document.getElementById(id);
-        if (section) {
-          const { offsetTop, offsetHeight } = section;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(id);
-          }
+    const observerCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
         }
       });
     };
 
-    window.addEventListener('scroll', handleScrollEvent);
-    return () => window.removeEventListener('scroll', handleScrollEvent);
+    observerRef.current = new IntersectionObserver(observerCallback, observerOptions);
+
+    // Observe each section
+    sections.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) {
+        observerRef.current.observe(section);
+      }
+    });
+
+    // Cleanup on unmount
+    return () => {
+      if (observerRef.current) {
+        observerRef.current.disconnect();
+      }
+    };
   }, []);
 
   return (
-    <motion.div 
+    <motion.div
       className="navbar-container"
       initial={{ y: 50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -42,11 +57,11 @@ function Navbar() {
     >
       <div className="bottom-navbar">
         <nav className="nav-links">
-          {['home', 'profile', 'about', 'projects', 'contact'].map((id) => (
+          {["home", "profile", "about", "projects", "contact"].map((id) => (
             <motion.button
               key={id}
-              onClick={() => handleScroll(id)}
-              className={activeSection === id ? 'active' : ''}
+              onClick={() => handleScrollTo(id)}
+              className={activeSection === id ? "active" : ""}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

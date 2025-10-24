@@ -2,7 +2,7 @@ import React from 'react';
 import Navbar from './component/Navbar';  
 import Home from './pages/Home';          
 import Profile from './pages/Profile';     
-import About from './pages/About';        
+import About from './pages/About';      
 import Projects from './pages/Projects';   
 import Contact from './pages/Contact';     
 import Footer from './component/Footer'; 
@@ -15,7 +15,7 @@ function App() {
       <Home />
       <Profile />
       <About />
-      <Projects />
+      <Projects/>
       <Contact />
       <Footer />
     </div>

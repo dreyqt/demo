@@ -2,12 +2,12 @@
 
 .footer {
   background-color: #000;
-  color: #d1d5db; /* light gray */
+  color: #d1d5db; 
   text-align: left;
   font-family: "Roboto Mono", monospace;
   font-size: 0.85rem;
   letter-spacing: 1px;
-  padding: 30px 50px;
+  padding: 15px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -24,6 +24,7 @@
   margin-left: auto;
   color: #d1d5db;
 }
+
 
 @media (max-width: 600px) {
   .footer {
